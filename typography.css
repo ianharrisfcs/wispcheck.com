@@ -55,6 +55,7 @@ p{max-width:72ch}
 .growth-shell{max-width:62rem}
 .growth-shell p,.growth-shell li{max-width:72ch}
 .guide-shell{max-width:48rem}
+.guide-shell h1{font-size:var(--type-h1);line-height:1.12}
 .guide-shell p,.guide-shell li{font-size:var(--type-reading);line-height:1.65}
 .guide-shell h2{font-size:var(--type-h2)}
 .guide-shell h3{font-size:var(--type-h3)}
