@@ -1,0 +1,84 @@
+/* WispCheck type system, based on b13's UI typography guidance.
+   Body 16px, reading 18px, secondary 14px, informational 12px.
+   Headings follow a restrained scale; rem units respect user font preferences. */
+:root{
+  --type-body:1rem;
+  --type-reading:1.125rem;
+  --type-small:.875rem;
+  --type-info:.75rem;
+  --type-h4:1.25rem;
+  --type-h3:1.5rem;
+  --type-h2:clamp(1.875rem,3vw,2.5rem);
+  --type-h1:clamp(2.5rem,4.6vw,4rem);
+}
+html{font-size:100%;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{font-size:var(--type-body);line-height:1.55}
+h1,h2,h3,h4{line-height:1.2;overflow-wrap:break-word}
+h1{font-size:var(--type-h1);line-height:1.12;letter-spacing:-.025em}
+h2{font-size:var(--type-h2);line-height:1.2}
+h3{font-size:var(--type-h3);line-height:1.25}
+h4{font-size:var(--type-h4)}
+p,li{line-height:1.6}
+p{max-width:72ch}
+.lead,.hero .lead{font-size:var(--type-reading);line-height:1.6;max-width:65ch}
+.center-head p,.section-head p,.scope-list p,.steps p,.faq p,.myth-grid p,.process-copy p,.report-next p,.result p,.report-intro .lead,.assessment-intro .lead,.scope-note,.growth-shell p,.growth-shell li{font-size:var(--type-body);line-height:1.6}
+.center-head h2,.section-head h2{font-size:var(--type-h2);line-height:1.2}
+.steps h3,.scope-list h3,.myth-grid h3,.result h3,.growth-card h3{font-size:var(--type-h4);line-height:1.3}
+.eyebrow,.badge,.category-pill,.qcount,.textbtn,.audit-target,.advance-note,.context-box small,.diag-label,.diag-head,.diag-head b,.diag-label b,.diag-label span,.diag-body .check em,.pill,.wisp-category span,.wisp-category strong{font-size:var(--type-info);line-height:1.5}
+.proof,.diag-body .check small,.report-score span,.legal,.fine,.privacy-note,.guideline p,.growth-form small{font-size:var(--type-info);line-height:1.55}
+.diag-body .check strong,.diag-body .check em,.scope-list p,.faq summary,.guideline strong,.context-box strong,.report-score .eyebrow{font-size:var(--type-small);line-height:1.5}
+.btn,.btn.large,.analyze,.backbtn,.nextbtn,.textbtn,.growth-form button{font-size:var(--type-small);line-height:1.3;min-height:2.75rem}
+.btn.large{height:auto;min-height:3rem;padding:.7rem 1.25rem}
+.analyze{height:auto;min-height:2.75rem}
+.wc-wordmark{font-size:1.375rem;letter-spacing:-.045em}
+.wc-brand-copy small{font-size:var(--type-info);letter-spacing:.06em}
+.wc-links a,.wc-theme,.wc-review,.wc-primary,.wc-mobile a{font-size:var(--type-small);line-height:1.3}
+.wc-theme,.wc-review,.wc-primary{min-height:2.75rem}
+.wc-nav{min-height:4.75rem}
+.wc-links a{padding:.65rem .6rem}
+.wc-actions{gap:.45rem}
+.diagnostic-wrap{width:min(calc(100% - 2rem),48rem)}
+.assessment-intro h1{font-size:clamp(2.25rem,4.2vw,3.5rem)}
+.assessment-question{font-size:clamp(1.5rem,2.8vw,2rem);line-height:1.3}
+.answer-row{font-size:var(--type-body);line-height:1.5;min-height:4rem}
+.context-box strong{font-size:var(--type-body)}
+.guideline strong,.guideline p{font-size:var(--type-small);line-height:1.6}
+.scope-note,.privacy-note{font-size:var(--type-small);line-height:1.6}
+.assess-top .textbtn{font-size:var(--type-small)}
+.report-intro h1{font-size:clamp(2rem,3.5vw,2.75rem)}
+.report-score strong{font-size:3.25rem}
+.result{grid-template-columns:minmax(11rem,12rem) minmax(0,1fr) auto;gap:1.5rem}
+.result small{font-size:var(--type-small);line-height:1.5}
+.report-next h2{font-size:var(--type-h2)}
+.growth-form>label:not(.growth-check),.growth-form .growth-check{font-size:var(--type-small);line-height:1.5}
+.growth-form input:not([type=checkbox]),.growth-form select,.growth-form textarea{font-size:1rem;line-height:1.5}
+.growth-shell{max-width:62rem}
+.growth-shell p,.growth-shell li{max-width:72ch}
+.guide-shell{max-width:48rem}
+.guide-shell p,.guide-shell li{font-size:var(--type-reading);line-height:1.65}
+.guide-shell h2{font-size:var(--type-h2)}
+.guide-shell h3{font-size:var(--type-h3)}
+.guide-shell .lead{font-size:var(--type-reading)}
+.resource p,.resource-card,.note,.callout{font-size:var(--type-body);line-height:1.6}
+.faq summary{font-size:var(--type-body);line-height:1.5}
+.faq p{max-width:70ch}
+.legal,.fine{max-width:80ch}
+.wisp-category strong,.wisp-category span{font-size:var(--type-small)}
+@media(max-width:1250px){.wc-links{display:none}.wc-nav{justify-content:space-between}.wc-menu{display:inline-flex}.wc-actions{margin-left:auto}}
+@media(max-width:920px){.result{grid-template-columns:minmax(0,1fr) auto}.result>p{grid-column:1/-1}}
+@media(max-width:680px){
+  h1{font-size:clamp(2.25rem,9vw,3rem)}
+  .lead,.hero .lead{font-size:var(--type-body)}
+  .guide-shell p,.guide-shell li{font-size:var(--type-reading)}
+  .assessment-intro h1{font-size:2.25rem}
+  .assessment-question{font-size:1.5rem}
+  .answer-row{font-size:var(--type-body);padding:.875rem}
+  .privacy-note{font-size:var(--type-small)}
+  .report-intro h1{font-size:2rem}
+  .wc-wordmark{font-size:1.125rem}
+  .wc-brand-copy small{font-size:var(--type-info)}
+  .wc-primary{font-size:var(--type-info);min-height:2.5rem}
+  .wc-nav{min-height:4.25rem}
+}
+@media(max-width:390px){.wc-brand-copy small{display:none}}
+@media print{body{font-size:11pt}.result p,.report-next p{font-size:10pt}.report-intro h1{font-size:22pt}.report-next h2{font-size:18pt}}
