@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
 /* WispCheck type system, based on b13's UI typography guidance.
    Body 16px, reading 18px, secondary 14px, informational 12px.
    Headings follow a restrained scale; rem units respect user font preferences. */
@@ -83,3 +84,5 @@ p{max-width:72ch}
 }
 @media(max-width:390px){.wc-brand-copy small{display:none}}
 @media print{body{font-size:11pt}.result p,.report-next p{font-size:10pt}.report-intro h1{font-size:22pt}.report-next h2{font-size:18pt}}
+
+html,body,button,input,select,textarea,option,pre,code,kbd,samp,svg text{font-family:"IBM Plex Sans",sans-serif}
