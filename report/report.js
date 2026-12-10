@@ -24,7 +24,7 @@ const raw=localStorage.getItem('wispcheckResults');if(!raw){location.href='/asse
 const data=JSON.parse(raw||'{"answers":[]}');const answers=data.answers||[];
 if(answers.length!==questions.length){location.href='/assessment/';}
 const total=answers.reduce((a,b)=>a+(Number.isFinite(b)?b:0),0),max=questions.length*2,pct=Math.round((total/max)*100);
-document.getElementById('score').textContent=`${pct}%`;
+document.getElementById('score').textContent=`${pct}%`;const scoreEl=document.getElementById('score');scoreEl.style.color=pct<50?'#b42318':pct<80?'#a36a00':'#167347';
 const headline=document.getElementById('headline');headline.textContent=pct>=90?'Strong self-reported baseline — now verify the evidence.':pct>=75?'Good foundation, with several controls to verify or strengthen.':pct>=55?'Meaningful WISP gaps need a structured remediation plan.':'Material gaps deserve prompt attention.';
 const missing=answers.filter(v=>v===0).length,partial=answers.filter(v=>v===1).length;
 document.getElementById('recommendation').textContent=missing?`You reported ${missing} clear gap${missing===1?'':'s'} and ${partial} partial/uncertain control${partial===1?'':'s'}. Close critical missing safeguards first, then work through high-priority gaps and verify anything marked partial.`:partial?`No controls were marked fully missing, but ${partial} control${partial===1?'':'s'} remain partial or uncertain. Treat those as verification work before considering the program mature.`:'Every control was marked in place. That is a strong self-reported baseline; the important next step is to verify documentation, technical evidence, testing and ongoing maintenance.';
