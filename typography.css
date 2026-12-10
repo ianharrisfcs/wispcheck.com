@@ -86,3 +86,11 @@ p{max-width:72ch}
 @media print{body{font-size:11pt}.result p,.report-next p{font-size:10pt}.report-intro h1{font-size:22pt}.report-next h2{font-size:18pt}}
 
 html,body,button,input,select,textarea,option,pre,code,kbd,samp,svg text{font-family:"IBM Plex Sans",sans-serif}
+
+/* Align section explanations beneath their headings rather than in a second column. */
+.section-head{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;align-items:start!important}
+.section-head>p{max-width:70ch;margin:0!important;text-align:left}
+.report-results .section-head{margin-top:34px}
+.section-head>div,.steps article{min-width:0}
+.steps article p{margin-left:0;text-align:left;max-width:65ch}
+@media(max-width:680px){.section-head{gap:8px!important}}
